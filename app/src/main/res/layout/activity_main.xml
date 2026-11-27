@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/white"
     tools:context=".MainActivity">
 
     <LinearLayout
@@ -26,14 +27,15 @@
                 android:layout_weight="1"
                 android:text="toDo app"
                 android:textSize="50sp"
+                android:textColor="@color/black"
                 android:textStyle="bold" />
 
             <ImageButton
                 android:id="@+id/iBSettings"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@android:color/transparent"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
                 app:srcCompat="@drawable/ic_settings"
+                android:background="@drawable/bg_circle"
                 app:tint="@color/black" />
 
         </LinearLayout>
@@ -61,14 +63,13 @@
             android:layout_height="wrap_content" />
 
     </LinearLayout>
-
     <ImageButton
         android:id="@+id/iBAdd"
         android:layout_width="64dp"
         android:layout_height="64dp"
         android:layout_gravity="bottom|right"
         app:srcCompat="@drawable/ic_add"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/bg_circle"
         app:tint="@color/black" />
 
 </FrameLayout>
