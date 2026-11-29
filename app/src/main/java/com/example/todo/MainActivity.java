@@ -3,6 +3,7 @@ package com.example.todo;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.PathInterpolator;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
@@ -30,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private List<Zadanie> listaDoZrobienia = new ArrayList<>();
     private ZadanieAdapter adapterDzisiaj,adapterDoZrobienia;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,7 +51,12 @@ public class MainActivity extends AppCompatActivity {
             obrot(iBSettings);
         });
         odswiezPuste();
-
+        // Każdy adapter dostaje referencję do "brata", żeby po kliknięciu w koszyk
+        // mógł usunąć zadanie także z jego listy (to samo zadanie bywa w obu listach).
+        // Robimy to setterem po utworzeniu obu adapterów, bo przy tworzeniu pierwszego
+        // drugi jeszcze nie istnieje.
+        adapterDzisiaj.setDrugi(adapterDoZrobienia);
+        adapterDoZrobienia.setDrugi(adapterDzisiaj);
     }
     private void ini(){
         recyclerViewDzisiaj = findViewById(R.id.recyclerViewDzisiaj);
@@ -82,14 +89,16 @@ public class MainActivity extends AppCompatActivity {
         View view = getLayoutInflater().inflate(R.layout.sheet_add, null);
         EditText tytul = view.findViewById(R.id.eTTytul);
         MaterialButton dodaj = view.findViewById(R.id.btnAdd);
+        CheckBox naDzisiaj = view.findViewById(R.id.cBNaDzisiaj);
 
         dodaj.setOnClickListener(v -> {
         String tresc = tytul.getText().toString().trim();
+        boolean czyNaDzisiaj = naDzisiaj.isChecked();
         if(tresc.isEmpty()){
             tytul.setError("Wpisz tresc zadania");
            return;
         }
-        Zadanie zadanie = new Zadanie(tresc,1,true);
+        Zadanie zadanie = new Zadanie(tresc,1,czyNaDzisiaj);
         if(zadanie.isCzyNaDzis()){
             adapterDoZrobienia.dodaj(zadanie);
             adapterDzisiaj.dodaj(zadanie);
@@ -105,7 +114,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void odswiezPuste() {
+     void odswiezPuste() {
         boolean dzisiajPuste = listaDzisiaj.isEmpty();
         tVPustoDzisiaj.setVisibility(dzisiajPuste ? View.VISIBLE : View.GONE);
         recyclerViewDzisiaj.setVisibility(dzisiajPuste ? View.GONE : View.VISIBLE);

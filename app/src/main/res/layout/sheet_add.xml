@@ -26,6 +26,12 @@
         android:textColorHint="@color/black"
         android:hint="nazwa filmu" />
 
+    <CheckBox
+        android:id="@+id/cBNaDzisiaj"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Czy na dzisiaj?" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAdd"
         android:layout_width="match_parent"

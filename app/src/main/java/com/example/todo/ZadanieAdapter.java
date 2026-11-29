@@ -3,6 +3,7 @@ package com.example.todo;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,17 +13,25 @@ import java.util.List;
 
 public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieViewHolder> {
     private final List<Zadanie> lista;
+    private ZadanieAdapter drugi;
     public ZadanieAdapter(List<Zadanie> lista){
         this.lista = lista;
 
     }
 
+    public void setDrugi(ZadanieAdapter drugi) {
+        this.drugi = drugi;
+    }
+
     static class ZadanieViewHolder extends RecyclerView.ViewHolder {
         TextView tVZadanie;
+        ImageButton delete;
         ZadanieViewHolder(View itemView){
             super(itemView);
             tVZadanie = itemView.findViewById(R.id.tVZadanie);
+            delete = itemView.findViewById(R.id.btnDelete);
         }
+
     }
     @NonNull
     @Override
@@ -36,6 +45,14 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
     public void onBindViewHolder(@NonNull ZadanieAdapter.ZadanieViewHolder holder, int position) {
         Zadanie zadanie = lista.get(position);
         holder.tVZadanie.setText(zadanie.getTresc());
+
+        holder.delete.setOnClickListener(v -> {
+            int poz = holder.getBindingAdapterPosition();
+            if(poz == RecyclerView.NO_POSITION) return;
+            usun(lista.get(poz),drugi);
+            ((MainActivity) v.getContext()).odswiezPuste();
+        });
+
     }
 
     @Override
@@ -45,5 +62,18 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
     public void dodaj(Zadanie zadanie){
         lista.add(zadanie);
         notifyItemChanged(lista.size() -1);
+    }
+    public void usun(Zadanie zadanie,ZadanieAdapter drugi){
+        usunZListy(zadanie);
+        if (drugi != null) {
+            drugi.usunZListy(zadanie);
+        }
+
+    }
+    private void usunZListy(Zadanie zadanie) {
+        int index = lista.indexOf(zadanie);
+        if (index == -1) return;
+        lista.remove(index);
+        notifyItemRemoved(index);
     }
 }
