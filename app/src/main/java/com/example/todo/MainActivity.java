@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
     private List<Zadanie> listaDzisiaj = new ArrayList<>();
     private List<Zadanie> listaDoZrobienia = new ArrayList<>();
     private ZadanieAdapter adapterDzisiaj,adapterDoZrobienia;
-
+    private SharedPreference pamiec;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        pamiec = new SharedPreference(this);
+        wczytajZadania();
         ini();
         iBAdd.setOnClickListener(v -> {
             obrot(iBAdd);
@@ -58,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
         adapterDzisiaj.setDrugi(adapterDoZrobienia);
         adapterDoZrobienia.setDrugi(adapterDzisiaj);
     }
+
     private void ini(){
         recyclerViewDzisiaj = findViewById(R.id.recyclerViewDzisiaj);
         recyclerViewDoZrobienia = findViewById(R.id.recyclerViewDoZrobienia);
@@ -74,6 +77,14 @@ public class MainActivity extends AppCompatActivity {
         adapterDoZrobienia = new ZadanieAdapter(listaDoZrobienia);
         recyclerViewDoZrobienia.setLayoutManager(new LinearLayoutManager(this));
         recyclerViewDoZrobienia.setAdapter(adapterDoZrobienia);
+    }
+    private void wczytajZadania(){
+        for(Zadanie zad : pamiec.wczytaj()){
+            listaDoZrobienia.add(zad);
+            if(zad.isCzyNaDzis()){
+                listaDzisiaj.add(zad);
+            }
+        }
     }
     private void obrot(ImageButton przycisk) {
         przycisk.animate()
@@ -124,4 +135,9 @@ public class MainActivity extends AppCompatActivity {
         recyclerViewDoZrobienia.setVisibility(doZrobieniaPuste ? View.GONE : View.VISIBLE);
     }
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        pamiec.zapisz(listaDoZrobienia);
+    }
 }
