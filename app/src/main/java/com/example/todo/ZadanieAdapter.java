@@ -1,6 +1,7 @@
 package com.example.todo;
 
 import android.app.AlertDialog;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,8 @@ import java.util.List;
 public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieViewHolder> {
     private final List<Zadanie> lista;
     private ZadanieAdapter drugi;
+    private int[] IKONY = {R.drawable.ic_low, R.drawable.ic_medium, R.drawable.ic_high};
+    private int[] KOLORY = {Color.parseColor("#4CAF50"), Color.parseColor("#FF9800"), Color.parseColor("#F44336")};
     public ZadanieAdapter(List<Zadanie> lista){
         this.lista = lista;
 
@@ -27,11 +30,12 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
 
     static class ZadanieViewHolder extends RecyclerView.ViewHolder {
         TextView tVZadanie;
-        ImageButton delete;
+        ImageButton delete,priority;
         ZadanieViewHolder(View itemView){
             super(itemView);
             tVZadanie = itemView.findViewById(R.id.tVZadanie);
             delete = itemView.findViewById(R.id.btnDelete);
+            priority = itemView.findViewById(R.id.btnPriority);
         }
 
     }
@@ -47,6 +51,9 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
     public void onBindViewHolder(@NonNull ZadanieAdapter.ZadanieViewHolder holder, int position) {
         Zadanie zadanie = lista.get(position);
         holder.tVZadanie.setText(zadanie.getTresc());
+
+        holder.priority.setImageResource(IKONY[zadanie.getWaznosc()-1]);
+        holder.priority.setColorFilter(KOLORY[zadanie.getWaznosc()-1]);
 
         holder.delete.setOnClickListener(v -> {
             int poz = holder.getBindingAdapterPosition();
