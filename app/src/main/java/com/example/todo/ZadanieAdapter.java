@@ -1,5 +1,6 @@
 package com.example.todo;
 
+import android.app.AlertDialog;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 
 import java.util.List;
 
@@ -48,9 +50,17 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
 
         holder.delete.setOnClickListener(v -> {
             int poz = holder.getBindingAdapterPosition();
-            if(poz == RecyclerView.NO_POSITION) return;
-            usun(lista.get(poz),drugi);
-            ((MainActivity) v.getContext()).odswiezPuste();
+            if (poz == RecyclerView.NO_POSITION) return;
+            Zadanie doUsuniecia = lista.get(poz);
+
+            new AlertDialog.Builder(v.getContext())
+                    .setTitle("Usunąć zadanie?")
+                    .setPositiveButton("Tak", (dialog, which) -> {
+                        usun(doUsuniecia, drugi);
+                        ((MainActivity) v.getContext()).odswiezPuste();
+                    })
+                    .setNegativeButton("Nie", null)
+                    .show();
         });
 
     }

@@ -134,7 +134,9 @@ public class MainActivity extends AppCompatActivity {
         tVPustoDoZrobienia.setVisibility(doZrobieniaPuste ? View.VISIBLE : View.GONE);
         recyclerViewDoZrobienia.setVisibility(doZrobieniaPuste ? View.GONE : View.VISIBLE);
     }
+    private void zaznaczone(){
 
+    }
     @Override
     protected void onPause() {
         super.onPause();

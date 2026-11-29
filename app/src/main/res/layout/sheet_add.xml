@@ -26,6 +26,33 @@
         android:textColorHint="@color/black"
         android:hint="nazwa filmu" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Mało" />
+
+        <Button
+            android:id="@+id/btnMedium"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Srednie" />
+
+        <Button
+            android:id="@+id/btnHigh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Duze" />
+    </LinearLayout>
+
     <CheckBox
         android:id="@+id/cBNaDzisiaj"
         android:layout_width="match_parent"
