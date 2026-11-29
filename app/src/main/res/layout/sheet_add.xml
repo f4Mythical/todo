@@ -1,75 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@drawable/bg_sheet"
     android:minHeight="500dp"
     android:orientation="vertical"
-    android:padding="20dp">
-
+    android:padding="24dp">
 
     <TextView
-        android:id="@+id/tVTytul"
-        android:layout_width="wrap_content"
+        android:id="@+id/tvMain"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Podaj nazwe filmu"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:text="Dodawanie"
         android:textColor="@color/black"
-        android:textSize="20sp" />
-
-    <EditText
-        android:id="@+id/eTTytul"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="text"
-        android:textColorHint="@color/black"
-        android:hint="nazwa filmu" />
+        android:textSize="40sp"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <com.google.android.material.button.MaterialButtonToggleGroup
-            android:id="@+id/toggleWaznosc"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tVTytul"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:singleSelection="true"
-            app:selectionRequired="true"
-            app:checkedButton="@id/btnSmall">
-        <Button
-            android:id="@+id/btnSmall"
-            android:layout_width="wrap_content"
+            android:text="Podaj tytuł zadania"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+        <EditText
+            android:id="@+id/eTTytul"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Mało" />
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/black"
+            android:hint="Nazwa zadania"
+            android:inputType="text"
+            android:textColor="@color/black"
+            android:textCursorDrawable="@drawable/cursor_black" />
+        <TextView
+            android:id="@+id/tvPriority"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Podaj waznosc"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnMedium"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Srednie" />
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btnHigh"
+            <Button
+                android:id="@+id/btnSmall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/gray"
+                android:text="Mało"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnMedium"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/gray"
+                android:text="Srednie"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnHigh"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/gray"
+                android:text="Duze"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cBNaDzisiaj"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Czy na dzisiaj?"
+            android:textColor="@color/black"
+            android:textSize="16sp"
+            app:buttonIconTint="@color/white"
+            app:buttonTint="@color/black" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdd"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Duze" />
-        </com.google.android.material.button.MaterialButtonToggleGroup>
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/black"
+            android:layout_gravity="right"
+            android:textColor="@color/white"
+            android:textSize="30dp"
+            android:text="Dodaj" />
     </LinearLayout>
-
-    <CheckBox
-        android:id="@+id/cBNaDzisiaj"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Czy na dzisiaj?" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnAdd"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Dodaj" />
 </LinearLayout>

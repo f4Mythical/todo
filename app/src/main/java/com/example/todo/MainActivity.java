@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.checkbox.MaterialCheckBox;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +62,9 @@ public class MainActivity extends AppCompatActivity {
             obrot(iBAdd);
             v.postDelayed(this::dodajElement, 600);
         });
+//        iBAdd.setOnLongClickListener(v -> {
+//
+//        });
         iBSettings.setOnClickListener(v -> obrot(iBSettings));
 
         odswiezPuste();
@@ -112,7 +116,7 @@ public class MainActivity extends AppCompatActivity {
         View view = getLayoutInflater().inflate(R.layout.sheet_add, null);
 
         EditText tytul = view.findViewById(R.id.eTTytul);
-        CheckBox naDzisiaj = view.findViewById(R.id.cBNaDzisiaj);
+        MaterialCheckBox naDzisiaj = view.findViewById(R.id.cBNaDzisiaj);
         MaterialButton dodaj = view.findViewById(R.id.btnAdd);
         Button male = view.findViewById(R.id.btnSmall);
         Button srednie = view.findViewById(R.id.btnMedium);

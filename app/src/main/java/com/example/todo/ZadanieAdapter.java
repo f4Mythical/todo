@@ -17,8 +17,8 @@ import java.util.List;
 public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieViewHolder> {
     private final List<Zadanie> lista;
     private ZadanieAdapter drugi;
-    private int[] IKONY = {R.drawable.ic_low, R.drawable.ic_medium, R.drawable.ic_high};
-    private int[] KOLORY = {Color.parseColor("#4CAF50"), Color.parseColor("#FF9800"), Color.parseColor("#F44336")};
+    private final int[] IKONY = {R.drawable.ic_low, R.drawable.ic_medium, R.drawable.ic_high};
+    private final int[] KOLORY = {Color.parseColor("#4CAF50"), Color.parseColor("#FF9800"), Color.parseColor("#F44336")};
     public ZadanieAdapter(List<Zadanie> lista){
         this.lista = lista;
 
