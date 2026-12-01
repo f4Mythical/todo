@@ -60,11 +60,9 @@ public class MainActivity extends AppCompatActivity {
 
         iBAdd.setOnClickListener(v -> {
             obrot(iBAdd);
-            v.postDelayed(this::dodajElement, 600);
+            v.postDelayed(() -> pokazArkusz(null), 600);
         });
-//        iBAdd.setOnLongClickListener(v -> {
-//
-//        });
+
         iBSettings.setOnClickListener(v -> obrot(iBSettings));
 
         odswiezPuste();
@@ -111,42 +109,6 @@ public class MainActivity extends AppCompatActivity {
                 .start();
     }
 
-    private void dodajElement() {
-        BottomSheetDialog dialog = new BottomSheetDialog(this);
-        View view = getLayoutInflater().inflate(R.layout.sheet_add, null);
-
-        EditText tytul = view.findViewById(R.id.eTTytul);
-        MaterialCheckBox naDzisiaj = view.findViewById(R.id.cBNaDzisiaj);
-        MaterialButton dodaj = view.findViewById(R.id.btnAdd);
-        Button male = view.findViewById(R.id.btnSmall);
-        Button srednie = view.findViewById(R.id.btnMedium);
-        Button duze = view.findViewById(R.id.btnHigh);
-
-        male.setOnClickListener(b -> zaznaczone(1, male, srednie, duze));
-        srednie.setOnClickListener(b -> zaznaczone(2, male, srednie, duze));
-        duze.setOnClickListener(b -> zaznaczone(3, male, srednie, duze));
-        zaznaczone(1, male, srednie, duze);
-
-        dodaj.setOnClickListener(v -> {
-            String tresc = tytul.getText().toString().trim();
-            if (tresc.isEmpty()) {
-                tytul.setError("Wpisz tresc zadania");
-                return;
-            }
-
-            Zadanie zadanie = new Zadanie(tresc, wybranaWaznosc, naDzisiaj.isChecked());
-            adapterDoZrobienia.dodaj(zadanie);
-            if (zadanie.isCzyNaDzis()) {
-                adapterDzisiaj.dodaj(zadanie);
-            }
-
-            odswiezPuste();
-            dialog.dismiss();
-        });
-
-        dialog.setContentView(view);
-        dialog.show();
-    }
 
     private void zaznaczone(int waznosc, Button male, Button srednie, Button duze) {
         wybranaWaznosc = waznosc;
@@ -157,7 +119,73 @@ public class MainActivity extends AppCompatActivity {
         srednie.setBackgroundTintList(ColorStateList.valueOf(waznosc == 2 ? wlaczony : wylaczony));
         duze.setBackgroundTintList(ColorStateList.valueOf(waznosc == 3 ? wlaczony : wylaczony));
     }
+    void pokazArkusz(Zadanie doEdycji){
+        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        View view = getLayoutInflater().inflate(R.layout.sheet_add, null);
 
+        EditText tytul = view.findViewById(R.id.eTTytul);
+        MaterialCheckBox naDzisiaj = view.findViewById(R.id.cBNaDzisiaj);
+        MaterialButton dodaj = view.findViewById(R.id.btnAdd);
+        Button male = view.findViewById(R.id.btnSmall);
+        Button srednie = view.findViewById(R.id.btnMedium);
+        Button duze = view.findViewById(R.id.btnHigh);
+        TextView glowne = view.findViewById(R.id.tvMain);
+
+        boolean edycja = doEdycji != null;
+
+        male.setOnClickListener(b -> zaznaczone(1, male, srednie, duze));
+        srednie.setOnClickListener(b -> zaznaczone(2, male, srednie, duze));
+        duze.setOnClickListener(b -> zaznaczone(3, male, srednie, duze));
+        zaznaczone(edycja ? doEdycji.getWaznosc() : 1, male, srednie, duze);
+
+        if (edycja) {
+            tytul.setText(doEdycji.getTresc());
+            tytul.setSelection(tytul.length());
+            naDzisiaj.setChecked(doEdycji.isCzyNaDzis());
+            dodaj.setText("Zapisz");
+            glowne.setText("Edytowanie");
+        }
+
+        dodaj.setOnClickListener(v -> {
+            String tresc = tytul.getText().toString().trim();
+            if (tresc.isEmpty()) {
+                tytul.setError("Wpisz tresc zadania");
+                return;
+            }
+
+            if (edycja) {
+                zapiszEdycje(doEdycji, tresc, wybranaWaznosc, naDzisiaj.isChecked());
+            } else {
+                Zadanie zadanie = new Zadanie(tresc, wybranaWaznosc, naDzisiaj.isChecked());
+                adapterDoZrobienia.dodaj(zadanie);
+                if (zadanie.isCzyNaDzis()) {
+                    adapterDzisiaj.dodaj(zadanie);
+                }
+            }
+
+            odswiezPuste();
+            dialog.dismiss();
+        });
+
+        dialog.setContentView(view);
+        dialog.show();
+    }
+    private void zapiszEdycje(Zadanie z, String tresc, int waznosc, boolean naDzis) {
+        boolean bylNaDzis = z.isCzyNaDzis();
+
+        z.setTresc(tresc);
+        z.setWaznosc(waznosc);
+        z.setCzyNaDzis(naDzis);
+
+        if (naDzis && !bylNaDzis) {
+            adapterDzisiaj.dodaj(z);
+        } else if (!naDzis && bylNaDzis) {
+            adapterDzisiaj.usun(z, null);
+        }
+
+        adapterDoZrobienia.odswiez(z);
+        adapterDzisiaj.odswiez(z);
+    }
     void odswiezPuste() {
         boolean dzisiajPuste = listaDzisiaj.isEmpty();
         tVPustoDzisiaj.setVisibility(dzisiajPuste ? View.VISIBLE : View.GONE);

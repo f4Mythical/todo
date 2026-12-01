@@ -55,6 +55,13 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
         holder.priority.setImageResource(IKONY[zadanie.getWaznosc()-1]);
         holder.priority.setColorFilter(KOLORY[zadanie.getWaznosc()-1]);
 
+        holder.itemView.setOnLongClickListener(v -> {
+            int poz = holder.getBindingAdapterPosition();
+            if(poz ==RecyclerView.NO_POSITION) return false;
+            ((MainActivity) v.getContext()).pokazArkusz(lista.get(poz));
+            return true;
+        });
+
         holder.delete.setOnClickListener(v -> {
             int poz = holder.getBindingAdapterPosition();
             if (poz == RecyclerView.NO_POSITION) return;
@@ -75,6 +82,10 @@ public class ZadanieAdapter extends RecyclerView.Adapter<ZadanieAdapter.ZadanieV
     @Override
     public int getItemCount() {
         return lista.size();
+    }
+    public void odswiez(Zadanie zadanie) {
+        int index = lista.indexOf(zadanie);
+        if (index != -1) notifyItemChanged(index);
     }
     public void dodaj(Zadanie zadanie){
         lista.add(zadanie);
